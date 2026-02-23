@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+apps/web/dist/
+
+# Wrangler local state
+.wrangler/
+
+# Environment / secrets
+.dev.vars
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.claude/

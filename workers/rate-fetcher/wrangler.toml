@@ -1,0 +1,11 @@
+name = "forexflow-rate-fetcher"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "forexflow-db"
+database_id = "f4c40296-965c-4f72-a7c6-c33c60703873"

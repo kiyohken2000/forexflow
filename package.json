@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "workers/rate-fetcher"
+  ],
+  "scripts": {
+    "dev": "yarn workspace web dev",
+    "build": "yarn workspace web build",
+    "deploy:worker": "yarn workspace rate-fetcher deploy"
+  }
+}
