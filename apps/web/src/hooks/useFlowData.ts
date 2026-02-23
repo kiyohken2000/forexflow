@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useFlowStore } from '../store/flowStore';
 import type { FlowEdge, HistorySnapshot } from '../types';
 
-const POLL_INTERVAL = 5 * 60 * 1000; // 5分
+const POLL_INTERVAL = 15 * 60 * 1000; // 15分
 
 export function useFlowData() {
   const {
