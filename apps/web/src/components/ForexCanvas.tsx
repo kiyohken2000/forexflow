@@ -25,6 +25,40 @@ function calcControlPoint(
   };
 }
 
+function drawArrowhead(
+  ctx: CanvasRenderingContext2D,
+  cpx: number, cpy: number,
+  destX: number, destY: number,
+  color: string,
+  opacity: number,
+  volume: number,
+  nodeRadius: number,
+) {
+  const dx = destX - cpx;
+  const dy = destY - cpy;
+  const len = Math.hypot(dx, dy);
+  if (len === 0) return;
+  const nx = dx / len;
+  const ny = dy / len;
+
+  // ノード手前に矢印の先端を置く
+  const tipX = destX - nx * (nodeRadius * 1.4);
+  const tipY = destY - ny * (nodeRadius * 1.4);
+
+  const arrowSize = 4 + volume * 5;
+  const px = -ny;
+  const py = nx;
+  const alphaHex = Math.round(opacity * 255).toString(16).padStart(2, '0');
+
+  ctx.beginPath();
+  ctx.moveTo(tipX, tipY);
+  ctx.lineTo(tipX - nx * arrowSize + px * arrowSize * 0.5, tipY - ny * arrowSize + py * arrowSize * 0.5);
+  ctx.lineTo(tipX - nx * arrowSize - px * arrowSize * 0.5, tipY - ny * arrowSize - py * arrowSize * 0.5);
+  ctx.closePath();
+  ctx.fillStyle = color + alphaHex;
+  ctx.fill();
+}
+
 function quadraticPoint(t: number, x1: number, y1: number, cpx: number, cpy: number, x2: number, y2: number) {
   const mt = 1 - t;
   return {
@@ -326,6 +360,13 @@ export default function ForexCanvas() {
       ctx.strokeStyle = grad;
       ctx.lineWidth = 1 + edge.volume * 6;
       ctx.stroke();
+
+      // 矢印ヘッド（dominantDirの向きに描画）
+      const nodeRadius = Math.min(width, height) * 0.028;
+      const isForward = edge.dominantDir === 'forward';
+      const destNode = isForward ? toNode : fromNode;
+      const arrowColor = isForward ? fromNode.color : toNode.color;
+      drawArrowhead(ctx, cpx, cpy, destNode.x, destNode.y, arrowColor, opacity, edge.volume, nodeRadius);
     }
 
     // パーティクル更新・描画
